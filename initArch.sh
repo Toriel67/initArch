@@ -53,11 +53,14 @@ systemctl enable --now sshd.service
 systemctl enable --now ufw.service
 ufw enable
 
-pacman -S --needed git base-devel
-git clone https://aur.archlinux.org/yay-bin.git
-cd yay-bin
-makepkg -si
 
-yay -S arch-update-bin
+echo "==> installation de YAY et arch-update bin"
+pacman -S --needed git base-devel
+echo "A ne pas faire en root"
+echo ">git clone https://aur.archlinux.org/yay-bin.git"
+echo ">cd yay-bin"
+echo ">makepkg -si"
+echo "yay -S arch-update-bin"
+
 
 echo "==> Terminé. Redémarre ou reconnecte-toi pour appliquer clavier et locale."
